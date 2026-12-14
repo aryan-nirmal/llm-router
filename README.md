@@ -47,8 +47,9 @@ python evals/run_evals.py         # offline FakeProvider (no API key required)
 python evals/run_evals.py --live  # live SarvamProvider (uses SARVAM_API_KEY from .env)
 ```
 
-- **Offline (`FakeProvider`):** `50/50` (`100.0%`) routing pass rate across the 50 golden prompts.
-- **Live (`SarvamProvider`):** `50/50` HTTP `200` responses (`48/50` direct route match plus `2` automatic fallbacks to `glm5.3-flash`), `14/14` factual keyword checks (`answer_quality_pass`), `₹2.842345` total live eval cost.
+- **Offline (`FakeProvider`):** `50/50` (`100.0%`) routing pass rate across the 50 golden prompts (`0.231 ms` avg, `0.461 ms` p95).
+- **Live (`SarvamProvider`, 2026-12-15):** `50/50` HTTP `200` responses (`48/50` direct route match plus `2` automatic fallbacks `#37`/`#38` from `deepseekv4.1-flash-1017` to `glm5.3-flash`), `14/14` factual keyword checks (`answer_quality_pass`), `5,887.8 ms` avg / `30,165.3 ms` p95 latency, `₹3.001037` total live eval cost.
+- **Verification log:** [`benchmarks/2026-12-15-evals.txt`](benchmarks/2026-12-15-evals.txt) (`ruff check .`, `11/11` `pytest -v`, offline eval, and live Sarvam eval).
 
 ## License
 
